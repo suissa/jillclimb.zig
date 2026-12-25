@@ -3,8 +3,8 @@
 pub const StringId = struct {
     value: u32,
 
-    pub fn init(index: u32) StringId {
-        return .{ .value = index };
+    pub fn init(slot: u32) StringId {
+        return .{ .value = slot };
     }
 
     pub fn index(self: StringId) u32 {

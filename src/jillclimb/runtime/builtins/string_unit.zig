@@ -4,11 +4,14 @@
 const value = @import("../value/string_id.zig");
 
 pub const BASE: u32 = 0xfffe_0000;
+const COMPTIME_BRANCH_QUOTA: u32 = 100_000;
 
 fn initializeUnits() [65_536]u16 {
+    @setEvalBranchQuota(COMPTIME_BRANCH_QUOTA);
+
     var units: [65_536]u16 = undefined;
-    for (units[0..], 0..) |*unit, index| {
-        unit.* = @intCast(index);
+    for (units[0..], 0..) |*unit, ordinal| {
+        unit.* = @intCast(ordinal);
     }
     return units;
 }
