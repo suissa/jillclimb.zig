@@ -1,0 +1,28 @@
+name: Zig 0.16
+
+on:
+  push:
+    branches:
+      - main
+      - "port/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zig:
+    name: Zig 0.16 tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.16.0
+      - name: Verify Zig version
+        run: test "$(zig version)" = "0.16.0"
+      - name: Check formatting
+        run: zig fmt --check build.zig src
+      - name: Run Zig tests
+        run: zig build test
